@@ -17,11 +17,7 @@ public class Sender<T> {
 
 
     public boolean remove(Receiver<T> subscriber) {
-        if (subscribers.contains(subscriber)) {
-            subscribers.remove(subscriber);
-            return true;
-        }
-        return false;
+        return subscribers.remove(subscriber);
     }
 
 
