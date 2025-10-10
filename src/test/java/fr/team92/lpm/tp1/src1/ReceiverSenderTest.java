@@ -1,11 +1,16 @@
 package fr.team92.lpm.tp1.src1;
 
-import org.junit.jupiter.api.BeforeEach;
+import fr.team92.lpm.tp1.src1.Sender;
+import fr.team92.lpm.tp1.src1.Receiver;
+import fr.team92.lpm.tp1.src1.ReceiverImpl;
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class ReceiverSenderTest {
-    // *** Question 2
     // Mise en place des instances pour des envois de String
     private Sender<String> sSender;
     private Sender<Integer> iSender;
@@ -15,87 +20,143 @@ public class ReceiverSenderTest {
     private Receiver<Integer> iReceiver;
     private Receiver<Integer> iReceiverBis;
 
-    @BeforeEach
+    private String dernierMessageRecusReceiver;
+    private String dernierMessageRecusReceiverBis;
+    private Integer dernierMessageRecuiReceiver;
+    private Integer dernierMessageRecuiReceiverBis;
+
+    @BeforeAll
     public void setUp(){
         sSender = new Sender<>();
         iSender = new Sender<>();
 
+        dernierMessageRecusReceiver = null;
+        dernierMessageRecusReceiverBis = null;
+        dernierMessageRecuiReceiver = null;
+        dernierMessageRecuiReceiverBis = null;
+
         sReceiver = new Receiver<>() {
             @Override
             public void accept(String message) {
-                System.out.println("sReicever a reçu : " + message);
+                System.err.println("\tsReicever a reçu : " + message);
+                dernierMessageRecusReceiver = message;
             }
         };
 
         iReceiver = new Receiver<>() {
              @Override
             public void accept(Integer message) {
-                System.out.println("iReicever a reçu : " + message);
+                System.err.println("\tiReicever a reçu : " + message);
+                dernierMessageRecuiReceiver = message;
             }
         };
 
         sReceiverBis = new Receiver<>() {
             @Override
             public void accept(String message) {
-                System.out.println("sReiceverBis a reçu : " + message);
+                System.err.println("\tsReiceverBis a reçu : " + message);
+                dernierMessageRecusReceiverBis = message;
             }
         };
 
         iReceiverBis = new Receiver<>() {
              @Override
             public void accept(Integer message) {
-                System.out.println("iReiceverBis a reçu : " + message);
+                System.err.println("\tiReiceverBis a reçu : " + message);
+                dernierMessageRecuiReceiverBis = message;
             }
         };
     }
 
     // Test pour les envois de String
     @Test
+    @Order(1)
     public void testSansEcouteursString() {
+        System.out.println("\n▶ Distribution d'un message avec un Sender vide : ");
+        
         assertDoesNotThrow(() -> sSender.send("Personne n'écoute actuellement !"));
     }
 
     @Test
+    @Order(2)
     public void testAvecEcouteurEtEnvoiString(){
+        System.out.println("\n▶ Ajout d'un récepteur et distribution d'un message : ");
         sSender.add(sReceiver);
-        sSender.send("Salut !");
+        String msg = "Bienvenue à sReceiver !";
+        sSender.send(msg);
+
+        assertEquals(msg, dernierMessageRecusReceiver);
     }
 
     @Test
+    @Order(3)
     public void testDeuxEcouteursEtEnvoiString(){
+        System.out.println("\n▶ Ajout d'un autre récepteur et distribution d'un message : ");
         sSender.add(sReceiverBis);
-        sSender.send("Salut !");
+        String msg = "Bienvenue à sReceiverBis !";
+        sSender.send(msg);
 
+        assertEquals(msg, dernierMessageRecusReceiver);
+        assertEquals(msg, dernierMessageRecusReceiverBis);
     }
 
     @Test
+    @Order(4)
     public void testSuppressionEtEnvoiString() {
-        sSender.remove(sReceiverBis);
-        sSender.send("sReceiver nous a quitté !");
+        System.out.println("\n▶ Suppression d'un recepteur et distribution d'un message : ");
+        
+        String avantDernierMessageRecusRecever = dernierMessageRecusReceiver;
+        sSender.remove(sReceiver);
+        String msg = "sReceiver nous a quitté !";
+        sSender.send(msg);
+
+        assertEquals(avantDernierMessageRecusRecever, dernierMessageRecusReceiver);
+        assertEquals(msg, dernierMessageRecusReceiverBis);
     }
 
     // Test pour les envois d'Integer
     @Test
+    @Order(5)
     public void testSansEcouteursInteger() {
+        System.out.println("\n▶ Distribution d'un integer avec un Sender vide : ");
+
         assertDoesNotThrow(() -> iSender.send(0));
     }
 
     @Test
+    @Order(6)
     public void testAvecEcouteurEtEnvoiInteger(){
+        System.out.println("\n▶ Ajout d'un recepteur et distribution d'un integer : ");
         iSender.add(iReceiver);
-        iSender.send(1);
+        Integer msg = 1;
+        iSender.send(msg);
+
+        assertEquals(msg, dernierMessageRecuiReceiver);
     }
 
     @Test
+    @Order(7)
     public void testDeuxEcouteursEtEnvoiInteger(){
+        System.out.println("\n▶ Ajout d'un autre recepteur et distribution d'un integer : ");
         iSender.add(iReceiverBis);
-        iSender.send(2);
+        Integer msg = 2;
+        iSender.send(msg);
 
+        assertEquals(msg, dernierMessageRecuiReceiver);        
+        assertEquals(msg, dernierMessageRecuiReceiverBis);
     }
 
     @Test
+    @Order(8)
     public void testSuppressionEtEnvoiInteger() {
-        iSender.remove(iReceiverBis);
-        iSender.send(1);
+        System.out.println("\n▶ Suppression d'un recepteur et distribution d'un integer : ");
+        
+        Integer avantDernierMessageRecuiRecever = dernierMessageRecuiReceiver;
+        iSender.remove(iReceiver);
+        Integer msg = 1;
+        iSender.send(msg);
+
+        assertEquals(avantDernierMessageRecuiRecever, dernierMessageRecuiReceiver);
+        assertEquals(msg, dernierMessageRecuiReceiverBis);
     }
 }
