@@ -134,4 +134,12 @@ public class ReceiverSenderTest {
         assertEquals(historique.get(0), historiqueMessageRecunReceiverBis.get(historiqueMessageRecunReceiverBis.size() - 2));
         assertEquals(historique.get(1), historiqueMessageRecunReceiverBis.get(historiqueMessageRecunReceiverBis.size() - 1));
     }
+
+    @Test
+    @Order(8)
+    public void testGetHistoriqueAvecArgumentInvalide() {
+        System.out.println("\n▶ Test de getHistory avec des arguments invalides");
+        assertThrows(IllegalArgumentException.class, () -> iSender.getHistory(null, 1));
+        assertThrows(IllegalArgumentException.class, () -> iSender.getHistory(new ArrayList<>(), -1));
+    }
 }

@@ -87,8 +87,14 @@ public abstract class ReceiverSenderGeneriqueTest<T> {
         sender.remove(receiver);
         sender.send(messageAdieu());
 
-        // Trouver un moyen de faire une verification de la taille de la liste de subscribers
         assertNotEquals(messageAdieu(), dernierMessageRecuReceiver);  
         assertEquals(messageAdieu(), dernierMessageRecuReceiverBis);
+    }
+
+    @Test
+    @Order(5)
+    public void testSuppressionInexistant() {
+        System.out.println("\n▶ Suppression d'un récepteur inexistant : ");
+        assertFalse(sender.remove(new ReceiverImpl<>()));
     }
 }

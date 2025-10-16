@@ -3,9 +3,9 @@ package fr.team92.lpm.tp1.src1;
 import fr.team92.lpm.tp1.src1.Sender;
 import fr.team92.lpm.tp1.src1.Receiver;
 import fr.team92.lpm.tp1.src1.ReceiverImpl;
-import org.junit.jupiter.api.BeforeAll;
+
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
+
 import org.junit.jupiter.api.*;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -113,9 +113,16 @@ public class ReceiverSenderTest {
         assertEquals(msg, dernierMessageRecusReceiverBis);
     }
 
-    // Test pour les envois d'Integer
     @Test
     @Order(5)
+    public void testSuppressionInexistantString() {
+        System.out.println("\n▶ Suppression d'un récepteur inexistant : ");
+        assertFalse(sSender.remove(new ReceiverImpl<>()));
+    }
+
+    // Test pour les envois d'Integer
+    @Test
+    @Order(6)
     public void testSansEcouteursInteger() {
         System.out.println("\n▶ Distribution d'un integer avec un Sender vide : ");
 
@@ -123,7 +130,7 @@ public class ReceiverSenderTest {
     }
 
     @Test
-    @Order(6)
+    @Order(7)
     public void testAvecEcouteurEtEnvoiInteger(){
         System.out.println("\n▶ Ajout d'un recepteur et distribution d'un integer : ");
         iSender.add(iReceiver);
@@ -134,7 +141,7 @@ public class ReceiverSenderTest {
     }
 
     @Test
-    @Order(7)
+    @Order(8)
     public void testDeuxEcouteursEtEnvoiInteger(){
         System.out.println("\n▶ Ajout d'un autre recepteur et distribution d'un integer : ");
         iSender.add(iReceiverBis);
@@ -146,7 +153,7 @@ public class ReceiverSenderTest {
     }
 
     @Test
-    @Order(8)
+    @Order(9)
     public void testSuppressionEtEnvoiInteger() {
         System.out.println("\n▶ Suppression d'un recepteur et distribution d'un integer : ");
         
@@ -156,5 +163,12 @@ public class ReceiverSenderTest {
 
         assertNotEquals(msg, dernierMessageRecuiReceiver);
         assertEquals(msg, dernierMessageRecuiReceiverBis);
+    }
+
+    @Test
+    @Order(10)
+    public void testSuppressionInexistantInteger() {
+        System.out.println("\n▶ Suppression d'un récepteur inexistant : ");
+        assertFalse(iSender.remove(new ReceiverImpl<>()));
     }
 }
