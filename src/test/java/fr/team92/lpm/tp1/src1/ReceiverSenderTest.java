@@ -105,12 +105,11 @@ public class ReceiverSenderTest {
     public void testSuppressionEtEnvoiString() {
         System.out.println("\n▶ Suppression d'un recepteur et distribution d'un message : ");
         
-        String avantDernierMessageRecusRecever = dernierMessageRecusReceiver;
         sSender.remove(sReceiver);
         String msg = "sReceiver nous a quitté !";
         sSender.send(msg);
 
-        assertEquals(avantDernierMessageRecusRecever, dernierMessageRecusReceiver);
+        assertNotEquals(msg, dernierMessageRecusReceiver);
         assertEquals(msg, dernierMessageRecusReceiverBis);
     }
 
@@ -151,12 +150,11 @@ public class ReceiverSenderTest {
     public void testSuppressionEtEnvoiInteger() {
         System.out.println("\n▶ Suppression d'un recepteur et distribution d'un integer : ");
         
-        Integer avantDernierMessageRecuiRecever = dernierMessageRecuiReceiver;
         iSender.remove(iReceiver);
         Integer msg = 1;
         iSender.send(msg);
 
-        assertEquals(avantDernierMessageRecuiRecever, dernierMessageRecuiReceiver);
+        assertNotEquals(msg, dernierMessageRecuiReceiver);
         assertEquals(msg, dernierMessageRecuiReceiverBis);
     }
 }

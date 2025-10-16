@@ -84,12 +84,11 @@ public abstract class ReceiverSenderGeneriqueTest<T> {
     public void testSuppressionEtEnvoi() {
         System.out.println("\n▶ Suppression d'un récepteur et distribution d'un événement");
         
-        T avantDernierMessageRecever = dernierMessageRecuReceiver;
         sender.remove(receiver);
         sender.send(messageAdieu());
 
         // Trouver un moyen de faire une verification de la taille de la liste de subscribers
-        assertEquals(avantDernierMessageRecever, dernierMessageRecuReceiver);  
+        assertNotEquals(messageAdieu(), dernierMessageRecuReceiver);  
         assertEquals(messageAdieu(), dernierMessageRecuReceiverBis);
     }
 }

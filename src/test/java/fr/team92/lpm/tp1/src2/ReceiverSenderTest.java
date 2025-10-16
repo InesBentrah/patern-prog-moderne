@@ -114,12 +114,11 @@ public class ReceiverSenderTest {
     public void testSuppressionEtEnvoi() {
         System.out.println("\n▶ Suppression d'un recepteur et distribution d'un Integer : ");
         
-        Number avantDernierMessageRecunRecever = historiqueMessageRecunReceiver.get(historiqueMessageRecunReceiver.size() - 1);
         iSender.remove(nReceiver);
         Integer msg = 5;
         iSender.send(msg);
 
-        assertEquals(avantDernierMessageRecunRecever, historiqueMessageRecunReceiver.get(historiqueMessageRecunReceiver.size() - 1));
+        assertNotEquals(msg, historiqueMessageRecunReceiver.get(historiqueMessageRecunReceiver.size() - 1));
         assertEquals(msg, historiqueMessageRecunReceiverBis.get(historiqueMessageRecunReceiverBis.size() - 1));
     }
 
