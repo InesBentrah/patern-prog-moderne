@@ -13,7 +13,7 @@ import java.util.List;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public class ReceiverSenderTest {
+public class SenderTest {
     private Sender<Integer> iSender;
     private Sender<Number> nSender;
     
